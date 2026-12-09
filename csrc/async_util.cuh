@@ -85,14 +85,14 @@ __device__ __forceinline__ void cp_async_shared_global_ca(void* smem_ptr,
 
 __device__ __forceinline__ void cp_async_commit_group() {
 #if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800 && !defined(USE_ROCM)
-  asm volatile("cp.async.commit_group;\n" ::);
+  asm volatile("cp.async.commit_group;\n" ::: "memory");
 #endif
 }
 
 template <int n>
 __device__ __forceinline__ void cp_async_wait_group() {
 #if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800 && !defined(USE_ROCM)
-  asm volatile("cp.async.wait_group %0;\n" : : "n"(n));
+  asm volatile("cp.async.wait_group %0;\n" : : "n"(n) : "memory");
 #endif
 }
 

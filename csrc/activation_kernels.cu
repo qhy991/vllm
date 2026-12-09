@@ -653,6 +653,7 @@ __global__ void situ_and_mul_quant_group_pipelined_kernel(
         issue_load(it + NUM_STAGES - 1, load_slot);
         load_slot = bump(load_slot);
         cuda_async::cp_async_wait_group<NUM_STAGES - 1>();
+        __syncwarp();
 
         const scalar_t* stage = warp_smem + (size_t)comp_slot * STAGE_ELTS;
         comp_slot = bump(comp_slot);
